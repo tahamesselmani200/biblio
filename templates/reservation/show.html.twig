@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ book.title }} · Biblio{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass p-4">
+            <div class="d-flex flex-column flex-md-row gap-3">
+                {% if book.coverUrl %}
+                    <div class="flex-shrink-0" style="max-width: 180px;">
+                        <img src="{{ asset(book.coverUrl) }}" alt="{{ book.title }}"
+                             style="width:100%;border-radius:1rem;object-fit:cover;">
+                    </div>
+                {% endif %}
+
+                <div class="flex-grow-1">
+                    <p class="pill-tag mb-2">
+                        Détail du livre
+                    </p>
+
+                    <h1 class="section-title mb-1" style="font-size:1.5rem;">
+                        {{ book.title }}
+                    </h1>
+                    <p class="text-muted mb-2">
+                        {{ book.author }}
+                        {% if book.category %}
+                            · <span class="badge badge-category">{{ book.category }}</span>
+                        {% endif %}
+                    </p>
+
+                    <p class="book-description mb-3">
+                        {{ book.description }}
+                    </p>
+
+                    <p class="mb-3">
+                        <strong>Stock :</strong>
+                        {{ book.availableCopies }}/{{ book.totalCopies }}
+                    </p>
+
+                    {% set dispo = (book.isActive and book.availableCopies > 0) %}
+
+                    {% if dispo %}
+                        {% if app.user %}
+                            <form method="post"
+                                  action="{{ path('book_reserve', { id: book.id }) }}">
+                                {# Si tu veux ajouter un token CSRF, on pourra le gérer après côté contrôleur #}
+                                <button class="btn btn-primary-custom" type="submit">
+                                    Réserver ce livre
+                                </button>
+                            </form>
+                        {% else %}
+                            <p class="text-muted mb-2">
+                                Vous devez être connecté pour réserver ce livre.
+                            </p>
+                            <a href="{{ path('app_login') }}" class="btn btn-primary-custom">
+                                Se connecter
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-secondary mb-0">
+                            Aucun exemplaire disponible pour le moment.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

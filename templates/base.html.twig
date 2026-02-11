@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Biblio{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {# Bootstrap CDN #}
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --bg-main: #050816;
+            --bg-card: #0b1020;
+            --border-subtle: #1f2937;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --accent-1: #6366f1;   /* Indigo */
+            --accent-2: #ec4899;   /* Rose */
+            --accent-3: #22c55e;   /* Vert */
+        }
+
+        body {
+            background: radial-gradient(circle at top, #111827 0, #020617 60%);
+            color: var(--text-main);
+            font-family: "Inter", system-ui, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, rgba(15,23,42,0.98), rgba(55,48,163,0.96));
+            border-bottom: 1px solid rgba(148,163,184,0.2);
+            backdrop-filter: blur(16px);
+        }
+
+        .brand-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .badge-brand {
+            background: radial-gradient(circle at top left, var(--accent-1), var(--accent-2));
+            color: #020617;
+            border-radius: 999px;
+            padding: .25rem .75rem;
+            font-size: .7rem;
+            letter-spacing: .08em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .glass {
+            background: radial-gradient(circle at top left, rgba(79,70,229,0.18), rgba(15,23,42,0.98));
+            border-radius: 1.25rem;
+            border: 1px solid rgba(148,163,184,0.35);
+            box-shadow:
+                0 18px 40px rgba(15,23,42,0.9),
+                0 0 0 1px rgba(15,23,42,0.8);
+        }
+
+        .btn-primary-custom {
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            font-weight: 600;
+            color: #fff;
+            border: none;
+            padding-inline: 1.3rem;
+        }
+        .btn-primary-custom:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(129,140,248,0.8);
+            color: #c7d2fe;
+            padding: 0.15rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        /* Forcer le texte en clair dans les blocs glass / résultats */
+        .glass,
+        .glass * {
+            color: var(--text-main);
+        }
+
+        /* Rendre les textes muted plus visibles sur fond sombre */
+        .text-muted {
+            color: #9ca3af !important;
+        }
+
+        .empty-state-text {
+            color: #e5e7eb;
+            opacity: 0.9;
+        }
+
+        .book-card {
+            overflow: hidden;
+            border-radius: 1.4rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card-cover img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 1.3rem 1.3rem 0 0;
+        }
+
+        .book-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .book-author {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .book-description {
+            font-size: 0.85rem;
+        }
+
+        .badge-category {
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(129,140,248,0.7);
+            color: #c7d2fe;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .badge-available {
+            background: rgba(34,197,94,0.15);
+            color: #4ade80;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.6rem;
+        }
+
+        .badge-unavailable {
+            background: rgba(148,163,184,0.15);
+            color: #e5e7eb;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.6rem;
+        }
+
+        a {
+            color: #a5b4fc;
+        }
+        a:hover {
+            color: #c4b5fd;
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container py-2">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ path('home') }}">
+            <span class="badge-brand">Biblio</span>
+            <span class="brand-title">Réservation de livres</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('home') }}">Catalogue</a>
+                </li>
+
+                {% if app.user %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('my_reservations') }}">Mes réservations</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_profile') }}">Profil</a>
+                    </li>
+
+                    {# ✅ test propre des droits admin #}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('admin_books_index') }}">Admin</a>
+                        </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <span class="nav-link disabled">
+                            {{ app.user.userIdentifier }}
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-outline-light" href="{{ path('app_logout') }}">Déconnexion</a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_register') }}">Inscription</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-light" href="{{ path('app_login') }}">Connexion</a>
+                    </li>
+
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+    {# Messages flash #}
+    {% for label, messages in app.flashes %}
+        {% for msg in messages %}
+            <div class="alert alert-{{ label }}">{{ msg }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    {% block body %}{% endblock %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body>
+</html>

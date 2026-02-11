@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin · {{ title }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass p-4">
+            <h2 class="mb-3">{{ title }}</h2>
+
+            {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+                <div class="mb-3">
+                    {{ form_label(form.title, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.title) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.author) }}
+                    {{ form_widget(form.author, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.author) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.category) }}
+                    {{ form_widget(form.category, {'attr': {'class': 'form-control'}}) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.description) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.totalCopies) }}
+                        {{ form_widget(form.totalCopies, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.availableCopies) }}
+                        {{ form_widget(form.availableCopies, {'attr': {'class': 'form-control'}}) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.isActive) }}
+                    {{ form_widget(form.isActive) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.coverFile) }}
+                    {{ form_widget(form.coverFile, {'attr': {'class': 'form-control'}}) }}
+                </div>
+
+                <button class="btn btn-primary-custom mt-2" type="submit">
+                    Enregistrer
+                </button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

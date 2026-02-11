@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue · Biblio{% endblock %}
+
+{% block body %}
+<div class="mb-4 text-center text-md-start">
+    <p class="pill-tag mb-2">Biblio en ligne</p>
+    <h1 class="section-title mb-1">
+        Réservez vos livres facilement
+    </h1>
+    <p class="text-muted mb-0">
+        Parcourez le catalogue, vérifiez les exemplaires disponibles et réservez en quelques clics.
+    </p>
+</div>
+
+<form method="get" action="{{ path('home') }}" class="d-flex flex-column flex-md-row gap-3 mb-4">
+    <input
+        type="text"
+        name="q"
+        value="{{ app.request.get('q') }}"
+        class="form-control form-control-lg"
+        placeholder="Rechercher par titre ou auteur…"
+    >
+    <button class="btn btn-primary-custom btn-lg flex-shrink-0" type="submit">
+        Rechercher
+    </button>
+</form>
+
+{% if books is empty %}
+    <div class="glass p-4 mt-3">
+        <p class="empty-state-text text-center mb-0">
+            Aucun livre trouvé pour cette recherche.
+        </p>
+    </div>
+{% else %}
+    <div class="row g-4">
+        {% for book in books %}
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                <div class="book-card glass h-100 d-flex flex-column">
+
+                    {% if book.coverUrl %}
+                        <div class="book-card-cover">
+                            <img src="{{ asset(book.coverUrl) }}" alt="{{ book.title }}">
+                        </div>
+                    {% endif %}
+
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            {% if book.category %}
+                                <span class="badge badge-category">
+                                    {{ book.category }}
+                                </span>
+                            {% endif %}
+
+                            {% set dispo = (book.isActive and book.availableCopies > 0) %}
+                            {% if dispo %}
+                                <span class="badge badge-available">Disponible</span>
+                            {% else %}
+                                <span class="badge badge-unavailable">Indisponible</span>
+                            {% endif %}
+                        </div>
+
+                        <h2 class="book-title mb-1">
+                            {{ book.title }}
+                        </h2>
+                        <p class="book-author mb-2">
+                            {{ book.author }}
+                        </p>
+
+                        <p class="book-description text-muted mb-3">
+                            {% if book.description %}
+                                {% if book.description|length > 110 %}
+                                    {{ book.description|slice(0, 110) ~ '…' }}
+                                {% else %}
+                                    {{ book.description }}
+                                {% endif %}
+                            {% endif %}
+                        </p>
+
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                Stock : {{ book.availableCopies }}/{{ book.totalCopies }}
+                            </small>
+
+                            {% if dispo %}
+                                {# On passe par la page détail #}
+                                <a href="{{ path('book_show', { id: book.id }) }}"
+                                   class="btn btn-sm btn-primary-custom">
+                                    Voir &amp; Réserver
+                                </a>
+                            {% else %}
+                                <button class="btn btn-sm btn-outline-secondary" disabled>
+                                    Complet
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

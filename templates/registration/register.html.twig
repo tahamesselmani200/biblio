@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription · Biblio{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="glass p-4">
+
+            <div class="text-center mb-4">
+                <span class="pill-tag mb-2">Créer un compte</span>
+                <h1 class="section-title mb-1" style="font-size: 1.4rem;">
+                    Inscription
+                </h1>
+                <p class="text-muted mb-0 small">
+                    Créez votre compte pour réserver des livres.
+                </p>
+            </div>
+
+            {{ form_start(registrationForm) }}
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.email, null, {'label_attr': {'class': 'form-label small text-uppercase text-muted'}}) }}
+                    {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.plainPassword.first, null, {'label_attr': {'class': 'form-label small text-uppercase text-muted'}}) }}
+                    {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.plainPassword.first) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(registrationForm.plainPassword.second, null, {'label_attr': {'class': 'form-label small text-uppercase text-muted'}}) }}
+                    {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(registrationForm.plainPassword.second) }}
+                </div>
+
+                <button class="btn btn-primary-custom w-100 mt-2" type="submit">
+                    Créer mon compte
+                </button>
+
+            {{ form_end(registrationForm) }}
+
+            <p class="text-center text-muted small mt-3 mb-0">
+                Vous avez déjà un compte ?
+                <a href="{{ path('app_login') }}">Se connecter</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
